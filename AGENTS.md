@@ -36,12 +36,15 @@
 
 ## Testing Reality in This Repo
 
+- Unit tests (UT): `*Test.java` files run via Surefire on `test` phase.
+- Integration tests (IT): `*IT.java` files run via Failsafe, gated behind the `integration-tests` Maven profile.
 - Existing test file is `src/test/java/io/xprevel/sample/ai/code/quality/analyst/CodeQualityAnalystApplicationIT.java`
   with `@SpringBootTest` and `contextLoads()`.
-- There is no Failsafe plugin configuration in `pom.xml`; with default Surefire patterns, `*IT.java` may be skipped.
-- If you add integration tests and need them to run in CI by default, either:
-    - rename to `*Test.java`, or
-    - add Maven Failsafe plugin + `verify` phase wiring.
+- Workflow:
+    - `mvn clean test` — UT only (Surefire).
+    - `mvn clean install` — UT only; IT skipped (Failsafe not active without profile).
+    - `mvn clean verify -P integration-tests` — UT + IT.
+    - `mvn verify -P integration-tests -DskipTests` — IT only (skip UT).
 
 ## Project-Specific Conventions to Preserve
 
